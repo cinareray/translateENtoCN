@@ -1,0 +1,28 @@
+name: markdown
+description: Any Markdown or JSON file. Markdown body text and the title/description/summary front matter fields; every text value of JSON files.
+suffix: .zh-Hans.md
+front_matter:
+  # keys (at any depth) whose string values are translated; all other values stay unchanged
+  translate: [title, description, summary, subtitle, excerpt]
+body:
+  translate: true
+  # regex -> replacement; matching lines are rewritten and not sent for translation
+  literal_lines: []
+  # regexes; matching lines are copied unchanged
+  skip_lines: []
+json:
+  # key names whose string values are translated; empty = every string value
+  translate_keys: []
+  # key names whose values are never translated
+  skip_keys: [$schema, $ref, $id, id, url, href, src, icon, image, path, version]
+  # leave values that look like code unchanged: URLs, paths, ids, snake_case, camelCase,
+  # lower-case enum words (dark, auto), locale codes (en-US), colors, anything with digits
+  skip_identifiers: true
+files:
+  # used when the source is a folder
+  include: ["*.md", "*.markdown", "*.json"]
+  exclude: [package.json, package-lock.json, "tsconfig*.json", "jsconfig*.json", composer.json, "*.schema.json", ".*.json"]
+required: {}
+forbid_ascii_quote: false
+strict_backslashes: false
+rules: ""

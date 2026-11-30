@@ -1,0 +1,25 @@
+{
+  "$schema": "https://example.com/schemas/messages.json",
+  "id": "sensor-demo",
+  "version": "1.2.0",
+  "theme": "dark",
+  "locale": "en-US",
+  "app": {
+    "title": "Sensor Demo",
+    "welcome": "Welcome back, {name}!",
+    "unread": "You have {{count}} unread messages.",
+    "saved": "Saved %d of %s files.",
+    "items": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "help": "Read the <b>guide</b> or run `ohos sensor --list` for details.",
+    "link": "https://example.com/help",
+    "accent": "#1E90FF",
+    "escaped": "Café menu"
+  },
+  "buttons": ["OK", "Cancel", "Try again"],
+  "permissions": [
+    {"key": "ohos.permission.ACCELEROMETER", "label": "Motion sensors", "required": true, "weight": 0.5},
+    {"key": "ohos.permission.LOCATION", "label": "Location", "required": false, "weight": null}
+  ],
+  "empty": "",
+  "numbers": [1, 2.5, -3e2]
+}

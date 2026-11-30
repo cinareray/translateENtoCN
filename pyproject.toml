@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "en2zh"
+version = "0.2.0"
+description = "General-purpose English -> Simplified Chinese (zh-Hans) translator for Markdown and JSON with Claude: translation memory, strict checks, structure kept byte-identical."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+api = ["anthropic>=1.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+en2zh = "en2zh.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+en2zh = ["rules.md", "glossary.yaml", "profiles/*.yaml", "claude/skills/*/*.md", "claude/agents/*.md"]

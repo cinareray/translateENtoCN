@@ -1,0 +1,26 @@
+name: api-comparison-cards
+description: HarmonyOS <-> Windows/Android/macOS/iOS API comparison cards (YAML front matter with rows/cells).
+suffix: .zh-Hans.md
+front_matter:
+  translate: [title, aspect, detail, summary]
+  keep_prefix:
+    # "ApiName: text" -> keep "ApiName: " so checks that look for the API name at the start still work
+    # (second form: a name ending in "):" glued to the text, e.g. "Foo.init(raw:):The ...")
+    detail: '^(?:[^\n]*?: |\S+?\):(?=\S))'
+body:
+  translate: true
+  literal_lines:
+    - {match: '^## Human sign-off$', replace: '## 人工签核'}
+    - {match: '^(- \d{4}-\d{2}-\d{2} · )human-reviewer: ?', replace: '\g<1>人工评审者：'}
+  skip_lines: []
+required:
+  "Differences:": "差异："
+forbid_ascii_quote: true
+strict_backslashes: true
+rules: |
+  - Card title (`fm:title`): "X native APIs: HarmonyOS Y Kit vs Windows, Android, macOS, iOS counterparts" -> "X 原生 API：HarmonyOS Y Kit 与 Windows、Android、macOS、iOS 对应 API 对比"
+  - Row label (`fm:aspect`): short noun phrase, e.g. "Bandwidth Load Level Query" -> "带宽负载等级查询". Labels made only of identifiers stay unchanged.
+  - Cell text (`fm:detail`): the leading "ApiName: " was removed and is added back automatically; do not add it.
+  - "Differences:" -> "差异：" (full-width colon).
+  - Body paragraph: "This comparison card covers the 17 native ModuleInstall APIs of HarmonyOS AppGallery Kit, one row per API across 3 dimensions. Each platform cell names the counterpart the review accepted." -> "本对比卡片涵盖 HarmonyOS AppGallery Kit 的 17 个 ModuleInstall 原生 API，每个 API 一行，共 3 个维度。每个平台单元格列出评审认可的对应 API。"
+  - A literal quoted in the source (e.g. "SHA-256") is written “SHA-256”.

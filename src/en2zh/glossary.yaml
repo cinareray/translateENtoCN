@@ -1,0 +1,61 @@
+# Mainland (zh-Hans) terms. `avoid` lists Taiwan/Hong Kong or wrong forms; the checker warns when it sees them.
+# Profiles can add entries with their own `glossary:` list.
+- {en: object, zh: 对象, avoid: [物件]}
+- {en: device, zh: 设备}
+- {en: retrieve / get, zh: 获取}
+- {en: return, zh: 返回, avoid: [传回]}
+- {en: information, zh: 信息, avoid: [资讯]}
+- {en: performance, zh: 性能, avoid: [效能]}
+- {en: current, zh: 当前}
+- {en: application / app, zh: 应用, avoid: [应用程式]}
+- {en: program, zh: 程序, avoid: [程式]}
+- {en: support, zh: 支持, avoid: [支援]}
+- {en: documentation, zh: 文档}
+- {en: file, zh: 文件, avoid: [档案]}
+- {en: network, zh: 网络, avoid: [网路]}
+- {en: software, zh: 软件, avoid: [软体]}
+- {en: hardware, zh: 硬件, avoid: [硬体]}
+- {en: memory, zh: 内存, avoid: [记忆体]}
+- {en: video memory, zh: 显存, avoid: [视讯记忆体]}
+- {en: bandwidth, zh: 带宽, avoid: [频宽]}
+- {en: string, zh: 字符串, avoid: [字串]}
+- {en: array, zh: 数组, avoid: [阵列]}
+- {en: thread, zh: 线程, avoid: [执行绪]}
+- {en: callback, zh: 回调}
+- {en: interface, zh: 接口}
+- {en: default, zh: 默认, avoid: [预设]}
+- {en: screen, zh: 屏幕, avoid: [萤幕]}
+- {en: window, zh: 窗口, avoid: [视窗]}
+- {en: mouse, zh: 鼠标, avoid: [滑鼠]}
+- {en: pointer, zh: 指针}
+- {en: handle (verb), zh: 处理}
+- {en: handler, zh: 处理程序}
+- {en: manage / manager, zh: 管理 / 管理器}
+- {en: pending, zh: 待处理}
+- {en: physical, zh: 物理}
+- {en: asynchronous, zh: 异步, avoid: [非同步]}
+- {en: synchronous, zh: 同步}
+- {en: rendering, zh: 渲染, avoid: [算绘]}
+- {en: adapter (hardware), zh: 适配器, avoid: [介面卡]}
+- {en: adapter layer, zh: 适配层, avoid: [转接层]}
+- {en: map (to), zh: 映射到}
+- {en: comparison, zh: 对比}
+- {en: cell (table), zh: 单元格, avoid: [储存格]}
+- {en: row, zh: 行}
+- {en: column, zh: 列}
+- {en: dimension, zh: 维度}
+- {en: reviewer, zh: 评审者, avoid: [审查者]}
+- {en: sign-off, zh: 签核}
+- {en: build (Windows), zh: 内部版本, avoid: [组建]}
+- {en: or later, zh: 或更高版本, avoid: [或更新版本]}
+- {en: clock frequency, zh: 时钟频率, avoid: [时脉频率]}
+- {en: hertz, zh: 赫兹}
+- {en: utilization, zh: 利用率}
+- {en: report (verb), zh: 报告, avoid: [回报]}
+- {en: inspect / view, zh: 查看, avoid: [检视]}
+- {en: enable, zh: 启用}
+- {en: configuration, zh: 配置}
+- {en: parameter, zh: 参数}
+- {en: error code, zh: 错误码}
+- {en: permission, zh: 权限}
+- {en: log, zh: 日志}
