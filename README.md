@@ -49,6 +49,26 @@ This comparison is based on the tools' general, publicly described features. It 
 | Good for | Interactive work, review as you go | Unattended runs, CI, pipelines |
 | Start | `/translate-en-zh docs/` | `en2zh translate docs/ docs-zh/` |
 
+## Which model is used at which stage, and why
+
+| Stage | What it does | Model |
+|---|---|---|
+| `prepare`, translation memory, `check`, `assemble`, `verify`, `review-prepare` / `review-check` / `review-report` | Split files, reuse the memory, check strings, rebuild and verify files, build the review pack and report | **No LLM.** Deterministic Python code |
+| Orchestration (Claude Code mode) | Runs the `/translate-en-zh` skill, starts the subagents, fixes what the checks report | The model selected in your Claude Code session |
+| Translation (Claude Code mode) | Parallel translator subagents, 4 chunks each | **Sonnet** (`model: "sonnet"` in the skill) |
+| Translation (API mode) | `en2zh translate` | **`claude-opus-5-5`** at `--effort medium` by default; change it with `--model` / `--effort` |
+| Repair rounds (API mode) | Strings that fail the checks are sent again with the error messages | Same model as the translation |
+| Review | `translation-reviewer` agent, several in parallel | **Sonnet** (`model: sonnet` in the agent definition) |
+
+Why:
+
+- **Checks and file rebuilding use no LLM.** Whether a file is safe to write must not depend on a model's judgment. Code checks give the same result every time, cost nothing, and catch the model's mistakes (dropped placeholders, Traditional characters, broken structure).
+- **Sonnet for the translator and reviewer subagents.** A run can start many agents in parallel. Sonnet is faster and cheaper and translates documentation and UI text well. Its mistakes are caught by the code checks, by the orchestrating session, and by the review.
+- **Opus as the API default.** API runs are unattended, so nobody checks the output during the run. The default favors quality. For large or cost-sensitive runs use `--model claude-sonnet-5-5`; the checks and the review work the same way.
+- **A separate reviewer.** The reviewer is a separate agent with its own instructions. It does not see the translators' reasoning, so it reads each pair without bias toward the translation.
+
+To change the models: in API mode use `--model` and `--effort`. In Claude Code mode, edit `model:` in `.claude/agents/translation-reviewer.md` and the `model: "sonnet"` line in `.claude/skills/translate-en-zh/SKILL.md`.
+
 ## Install and use in any project
 
 ```bash
